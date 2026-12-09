@@ -16,12 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from django.contrib.auth.views import LoginView
-from tickets.views import create_ticket, my_tickets
+from django.contrib.auth.views import LoginView, LogoutView
+from tickets.views import create_ticket, my_tickets, ticket_detail, update_ticket, staff_queue
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("", my_tickets, name="my_tickets"),
     path("accounts/login/", LoginView.as_view(), name="login"),
     path("tickets/new/", create_ticket, name="create_ticket"),
+    path("tickets/<int:pk>/", ticket_detail, name="ticket_detail"),
+    path("tickets/<int:pk>/edit/", update_ticket, name="update_ticket"),
+    path("staff/queue/", staff_queue, name="staff_queue"),
+    path("accounts/logout/", LogoutView.as_view(), name="logout"),
 ]

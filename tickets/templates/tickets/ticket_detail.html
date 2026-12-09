@@ -1,0 +1,23 @@
+<h1>{{ ticket.title }}</h1>
+
+<p><strong>Ticket number</strong> {{ ticket.pk }}</p>
+<p><strong>Category</strong> {{ ticket.get_category_display }}</p>
+<p><strong>Status</strong> {{ ticket.get_status_display }}</p>
+<p><strong>Requester</strong> {{ ticket.requester.get_username }}</p>
+<p>
+    <strong>Assignee</strong>
+    {{ ticket.assignee.get_username|default:"Unassigned" }}
+</p>
+
+<h2>Description</h2>
+{{ ticket.description|linebreaks }}
+
+{% if request.user.is_staff %}
+    <p>
+        <a href="{% url 'update_ticket' ticket.pk %}">
+            Update Ticket
+        </a>
+    </p>
+{% endif %}
+
+<p><a href="{% url 'my_tickets' %}">Back to My Tickets</a></p>

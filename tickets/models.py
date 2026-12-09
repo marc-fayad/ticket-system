@@ -27,5 +27,14 @@ class Ticket(models.Model):
         related_name="submitted_tickets",
     )
 
+    assignee = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="assigned_tickets",
+        limit_choices_to={"is_staff": True, "is_active": True},
+    )
+
     def __str__(self):
         return self.title

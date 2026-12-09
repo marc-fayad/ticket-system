@@ -1,11 +1,24 @@
 <h1>My Tickets</h1>
 <p><a href="{% url 'create_ticket' %}">New Ticket</a></p>
+    {% if request.user.is_staff %}
+        <p><a href="{% url 'staff_queue' %}">Staff Queue</a></p>
+    {% endif %}
 <p>Signed in as {{ request.user.get_username }}.</p>
 
 <ul>
     {% for ticket in tickets %}
-        <li>{{ ticket.title }} — {{ ticket.get_status_display }}</li>
+        <li>
+           <a href="{% url 'ticket_detail' ticket.pk %}">
+               {{ ticket.title }}
+           </a>
+           — {{ ticket.get_status_display }}
+        </li>
     {% empty %}
         <li>You haven’t submitted any tickets yet.</li>
     {% endfor %}
 </ul>
+
+<form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Sign Out</button>
+</form>
