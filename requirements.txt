@@ -2,3 +2,5 @@ asgiref==3.13.0
 Django==5.2.19
 sqlparse==0.6.1
 tzdata==2026.6
+
+python -c "import pathlib, subprocess, sys; pathlib.Path('requirements.txt').write_text(subprocess.check_output([sys.executable, '-m', 'pip', 'freeze'], text=True), encoding='utf-8')"
