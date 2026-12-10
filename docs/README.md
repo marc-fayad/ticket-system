@@ -29,6 +29,16 @@ Misuse Story: As a requester, I want to submit a ticket under another employee's
 
 Mitigation Criterion: When a user submits a ticket while signed in, the Ticket Queue records the user as the requester.
 
+## Changes from Milestone 1
+
+TicketQueue now supports ticket creation, ticket details, staff assignment, status updates, and filtering by category, status, and assignee.
+
+The MVP uses one shared staff queue. Active staff can manage all tickets, while requesters can view only the tickets they submitted. Department-specific queue permissions remain outside the current implementation.
+
+My Tickets lists tickets submitted by the signed-in user. Staff use the Staff Queue to find tickets assigned to them.
+
+Local development uses SQLite. The deployed application uses PostgreSQL on Render. All application pages now share a consistent layout and navigation.
+
 ## UI Mockups
 
 ### Ticket Creation
